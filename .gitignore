@@ -1,0 +1,9 @@
+dist/
+node_modules/
+*.zip
+*.pem
+*.crx
+.DS_Store
+
+# Exported settings hold names and email addresses
+*settings*.json
