@@ -1,0 +1,24 @@
+/* smartsheet.css
+   What the toolkit adds to Smartsheet. Shared dialogs and buttons are in
+   shared/page.css. */
+.lyt-pills button[hidden] { display: none; }
+.lyt-dialog [aria-invalid="true"] { border-color: var(--lyt-red) !important; background: #fee9ea !important; }
+.lyt-dialog textarea { font-family: ui-monospace, Consolas, monospace !important; font-size: 12px !important; resize: vertical; }
+.lyt-dialog textarea + .lyt-form { margin-top: 14px; }
+.lyt-dialog .lyt-form:empty { display: none; }
+.lyt-channels { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.lyt-channels label { display: inline-flex; align-items: center; gap: 6px; }
+.lyt-computed { font: 12px ui-monospace, Consolas, monospace; color: var(--lyt-blue); overflow-wrap: anywhere; }
+.lyt-log { margin-top: 14px; padding: 10px 12px; border: 1px solid var(--lyt-border); border-radius: 8px;
+  background: var(--lyt-surface-alt); font: 12px/1.6 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lyt-log[hidden] { display: none; }
+
+.lyt-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.lyt-table th, .lyt-table td { padding: 7px 8px; border-bottom: 1px solid var(--lyt-border); text-align: left; vertical-align: top; }
+.lyt-table th { color: var(--lyt-subtle); white-space: nowrap; }
+.lyt-table td:nth-child(3) { min-width: 240px; }
+.lyt-table .lyt-btn { padding: 4px 10px; font-size: 12px; }
+.lyt-table select { min-width: 130px; }
+
+.lyt-teams { padding: 12px 14px; border: 1px solid var(--lyt-border-strong); border-radius: 8px; background: var(--lyt-surface-alt);
+  font: 14px/1.5 "Segoe UI", Arial, sans-serif; overflow-wrap: anywhere; }

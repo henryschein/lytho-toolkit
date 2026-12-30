@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lytho Toolkit</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="../images/henry-schein-logo.svg" alt="Henry Schein" width="160" height="17">
+    <h1>Lytho Toolkit</h1>
+  </header>
+
+  <main>
+    <a id="update" class="update" target="_blank" rel="noopener" hidden></a>
+
+    <p id="conflict" class="note" hidden>
+      <b>The old Tampermonkey scripts are also on.</b> Turn off the Lytho scripts in Tampermonkey,
+      then refresh Lytho and Smartsheet.
+    </p>
+
+    <!-- One switch per entry in shared/features.js -->
+    <div id="features"></div>
+  </main>
+
+  <footer>
+    <span id="version"></span>
+    <button type="button" id="log" class="btn-text" title="Saves a file you can send when something goes wrong">Download log</button>
+    <a href="https://github.com/henryschein/lytho-toolkit/releases" target="_blank" rel="noopener">What's new</a>
+  </footer>
+
+  <script src="../shared/features.js"></script>
+  <script src="../shared/log.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

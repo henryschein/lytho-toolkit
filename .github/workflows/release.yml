@@ -1,0 +1,40 @@
+name: Release
+
+# Runs when `npm run release` pushes a version tag.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check
+        run: |
+          node scripts/check.mjs
+          node --test
+          version=$(node -p "require('./manifest.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match manifest version $version"
+            exit 1
+          fi
+
+      - name: Build zip
+        run: |
+          # Files sit at the top of the zip: "Extract All" makes the folder itself.
+          mkdir -p dist
+          zip -r dist/lytho-toolkit.zip \
+            manifest.json background.js features icons images options popup shared THIRD_PARTY_NOTICES.md
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/changelog.mjs "${GITHUB_REF_NAME#v}" > dist/notes.md
+          gh release create "$GITHUB_REF_NAME" dist/lytho-toolkit.zip \
+            --verify-tag --title "$GITHUB_REF_NAME" --notes-file dist/notes.md

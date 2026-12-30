@@ -1,0 +1,50 @@
+/* lytho.css
+   What the toolkit adds to Lytho. Dialogs and buttons shared with Smartsheet are
+   in shared/page.css. */
+
+/* Buttons next to the project status */
+.lyt-project-buttons { display: inline-flex; gap: 8px; margin-right: 8px; vertical-align: top; }
+.lyt-project-buttons button { display: inline-flex; align-items: center; gap: 6px; height: var(--lyt-height, 36px); padding: 0 12px;
+  border: 1px solid var(--lyt-dark-blue); border-radius: 3px; color: var(--lyt-dark-blue); background: #fff;
+  font: 600 14px/1 var(--lyt-font); white-space: nowrap; cursor: pointer; }
+.lyt-project-buttons button:hover { background: #e6f1f9; }
+.lyt-project-buttons button.lyt-primary { color: #fff; background: var(--lyt-dark-blue); }
+.lyt-project-buttons button.lyt-primary:hover { background: var(--lyt-blue-s1); border-color: var(--lyt-blue-s1); }
+.lyt-project-buttons svg { flex: none; width: auto; height: 16px; }
+@media (max-width: 1200px) { .lyt-project-buttons button span { display: none; } }
+
+/* Complete & archive */
+.lyt-steps { margin: 12px 0 4px; padding: 0; list-style: none; counter-reset: step; }
+.lyt-steps li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--lyt-border); counter-increment: step; }
+.lyt-steps li::before { content: counter(step); display: flex; flex: none; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%; color: var(--lyt-subtle); background: #e6ebf1; font-size: 12px; font-weight: 700; }
+.lyt-steps li[data-state="busy"]::before { color: #fff; background: var(--lyt-blue); }
+.lyt-steps li[data-state="done"]::before { content: "✓"; color: #fff; background: #0b6e4f; }
+.lyt-steps li[data-state="failed"]::before { content: "!"; color: #fff; background: var(--lyt-red); }
+.lyt-step-detail { margin-left: auto; color: var(--lyt-subtle); font-size: 13px; }
+
+/* My jobs */
+[data-lyt-hidden] { display: none !important; }
+.lyt-badge { justify-self: start; width: fit-content; margin-top: 2px; padding: 0 7px; border-radius: 8px; color: #0b6e4f;
+  background: #e3f4e8; font: 600 10px/1.6 "Segoe UI", Arial, sans-serif; white-space: nowrap; }
+.lyt-jobs { position: fixed; left: 72px; bottom: 16px; z-index: 99999; display: flex; align-items: center; gap: 12px;
+  padding: 8px 14px; border: 1px solid var(--lyt-border); border-radius: 12px; color: var(--lyt-text); background: #fff;
+  font: 13px/1.45 var(--lyt-font); box-shadow: 0 2px 10px rgba(16, 24, 40, .15); }
+.lyt-jobs label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; cursor: pointer; }
+.lyt-jobs [hidden] { display: none; }
+.lyt-jobs-status { color: var(--lyt-subtle); }
+.lyt-switch { appearance: none; position: relative; flex: none; width: 34px; height: 20px; margin: 0; border-radius: 10px;
+  background: #8a94a1; cursor: pointer; transition: background .15s; }
+.lyt-switch::before { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; transition: transform .15s; }
+.lyt-switch:checked { background: var(--lyt-blue); }
+.lyt-switch:checked::before { transform: translateX(14px); }
+.lyt-switch:disabled { opacity: .5; cursor: default; }
+.lyt-switch:focus-visible { outline: 2px solid var(--lyt-blue); outline-offset: 2px; }
+
+/* Quick time entry */
+.lyt-time { position: fixed; z-index: 99999; box-sizing: border-box; padding: 0 4px; border: 2px solid #0072bc; border-radius: 6px;
+  outline: none; color: #1a2027; background: #fff; font: 700 14px/1 "Segoe UI", Arial, sans-serif; text-align: center;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, .2); }
+.lyt-time[aria-invalid="true"] { border-color: #c9181f; }
+.lyt-invisible { opacity: 0 !important; pointer-events: none !important; }

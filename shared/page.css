@@ -1,0 +1,67 @@
+/* page.css
+   Look of what the toolkit adds to Lytho and Smartsheet pages. Colors and shapes
+   match ui.css, but the names are prefixed so nothing on the page is affected. */
+
+.lyt-overlay, .lyt-toast, .lyt-pills, .lyt-jobs, .lyt-project-buttons {
+  --lyt-dark-blue: #002f6e;
+  --lyt-blue: #0072bc;
+  --lyt-blue-s1: #0061a0;
+  --lyt-border: #e1e6ec;
+  --lyt-border-strong: #c9d1db;
+  --lyt-surface-alt: #f8fafc;
+  --lyt-text: #1a2027;
+  --lyt-subtle: #5f6976;
+  --lyt-red: #c9181f;
+  --lyt-font: "Azo Sans", "Segoe UI", -apple-system, Roboto, Arial, sans-serif;
+}
+
+.lyt-overlay, .lyt-overlay *, .lyt-toast, .lyt-pills *, .lyt-jobs, .lyt-jobs *, .lyt-project-buttons * { box-sizing: border-box; }
+
+.lyt-overlay { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(16, 24, 40, .5); }
+.lyt-overlay > .lyt-dialog { position: relative; inset: auto; display: flex; flex-direction: column; width: min(640px, 100%); max-height: 100%;
+  margin: 0; padding: 0; overflow: hidden; border-radius: 12px; outline: none; color: var(--lyt-text); background: #fff;
+  font: 14px/1.45 var(--lyt-font); text-align: left; box-shadow: 0 10px 40px rgba(16, 24, 40, .3); }
+.lyt-overlay > .lyt-wide { width: min(1180px, 100%); }
+.lyt-dialog::before { content: ""; flex: none; height: 3px; background: var(--lyt-dark-blue); }
+.lyt-dialog h2 { flex: none; margin: 0; padding: 16px 20px 12px; font: 700 17px/1.35 var(--lyt-font); color: var(--lyt-dark-blue);
+  overflow-wrap: anywhere; }
+.lyt-dialog-body { flex: 1 1 auto; min-height: 0; padding: 2px 20px 4px; overflow: auto; }
+.lyt-dialog-body p { margin: 0 0 10px; }
+.lyt-dialog a { color: var(--lyt-blue); }
+.lyt-message { flex: none; margin: 0; padding: 8px 20px 0; color: var(--lyt-subtle); white-space: pre-line; }
+.lyt-message:empty { display: none; }
+.lyt-message[data-kind="ok"] { color: #0b6e4f; font-weight: 700; }
+.lyt-message[data-kind="warn"] { color: #8a5a00; }
+.lyt-message[data-kind="error"] { color: var(--lyt-red); }
+.lyt-dialog-footer { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 16px 20px; }
+
+.lyt-btn { padding: 8px 16px; border: 1px solid var(--lyt-border-strong); border-radius: 8px; color: var(--lyt-text);
+  background: #fff; font: 700 13px/1.45 var(--lyt-font); cursor: pointer; }
+.lyt-btn:hover { border-color: var(--lyt-blue); color: var(--lyt-blue); }
+.lyt-btn:disabled { opacity: .5; cursor: default; }
+.lyt-btn-primary { color: #fff; background: var(--lyt-blue); border-color: var(--lyt-blue); }
+.lyt-btn-primary:hover { color: #fff; background: var(--lyt-blue-s1); border-color: var(--lyt-blue-s1); }
+.lyt-btn-text { padding: 0; border: 0; color: var(--lyt-blue); background: none; font: 700 12px/1.45 var(--lyt-font); cursor: pointer; }
+.lyt-btn-text:hover { text-decoration: underline; }
+.lyt-btn:focus-visible, .lyt-btn-text:focus-visible, .lyt-pills button:focus-visible, .lyt-project-buttons button:focus-visible {
+  outline: 2px solid var(--lyt-blue); outline-offset: 2px; }
+
+.lyt-form { display: grid; grid-template-columns: 150px 1fr; gap: 8px 12px; align-items: center; }
+.lyt-form > label { font-weight: 700; }
+.lyt-dialog input:not([type="checkbox"]), .lyt-dialog select, .lyt-dialog textarea { width: 100%; margin: 0; padding: 7px 10px;
+  border: 1px solid var(--lyt-border-strong); border-radius: 8px; color: var(--lyt-text); background: var(--lyt-surface-alt);
+  font: 13px/1.45 var(--lyt-font); }
+.lyt-dialog input:focus, .lyt-dialog select:focus, .lyt-dialog textarea:focus { outline: none; border-color: var(--lyt-blue);
+  background: #fff; box-shadow: 0 0 0 3px rgba(0, 114, 188, .35); }
+.lyt-hint { color: var(--lyt-subtle); font-size: 13px; }
+.lyt-note { padding: 10px 12px; border: 1px solid #f3d7a6; border-radius: 8px; font-size: 13px; color: #5c4200; background: #fff8ec; }
+
+.lyt-toast { position: fixed; right: 20px; bottom: 72px; z-index: 2147483001; max-width: 420px; padding: 10px 14px;
+  border-radius: 8px; color: #fff; background: #1a2027; font: 13px/1.45 var(--lyt-font); box-shadow: 0 4px 16px rgba(16, 24, 40, .3); }
+
+/* Floating buttons in the bottom right corner */
+.lyt-pills { position: fixed; right: 64px; bottom: 20px; z-index: 99999; display: flex; gap: 10px; }
+.lyt-pills button { padding: 9px 16px; border: 0; border-radius: 20px; color: #fff; background: var(--lyt-blue);
+  font: 700 13px/1.45 var(--lyt-font); cursor: pointer; box-shadow: 0 2px 8px rgba(16, 24, 40, .25); }
+.lyt-pills button:hover { background: var(--lyt-blue-s1); }

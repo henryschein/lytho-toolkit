@@ -1,17 +1,92 @@
 {
   "manifest_version": 3,
-  "name": "Lytho Tools",
-  "version": "1.1",
-  "description": "Tools for automating Lytho tasks",
-  "author": "Trevor Smith",
-  "permissions": ["scripting", "activeTab"],
+  "name": "Lytho Toolkit",
+  "version": "2.0.0",
+  "description": "Productivity tools for Lytho Workflow and Smartsheet.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.smartsheet.com/*"
+  ],
   "action": {
-    "default_popup": "popup.html",
-    "default_title": "Lytho Tools"
+    "default_title": "Lytho Toolkit",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.wf.lytho.us/*"
+      ],
+      "js": [
+        "features/lytho/page-bridge.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.wf.lytho.us/*"
+      ],
+      "css": [
+        "shared/page.css",
+        "features/lytho/lytho.css"
+      ],
+      "js": [
+        "shared/features.js",
+        "shared/log.js",
+        "shared/settings.js",
+        "shared/tracker.js",
+        "shared/page.js",
+        "features/lytho/project-buttons.js",
+        "features/lytho/copy-for-smartsheet.js",
+        "features/lytho/complete-archive.js",
+        "features/lytho/open-selected.js",
+        "features/lytho/job-rules.js",
+        "features/lytho/my-jobs.js",
+        "features/lytho/quick-time.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://app.smartsheet.com/*"
+      ],
+      "css": [
+        "shared/page.css",
+        "features/smartsheet/smartsheet.css"
+      ],
+      "js": [
+        "shared/features.js",
+        "shared/log.js",
+        "shared/settings.js",
+        "shared/tracker.js",
+        "shared/page.js",
+        "features/smartsheet/request.js",
+        "features/smartsheet/plan.js",
+        "features/smartsheet/api.js",
+        "features/smartsheet/tracker-rows.js",
+        "features/smartsheet/teams-message.js",
+        "features/smartsheet/importer.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
 }

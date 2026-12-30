@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lytho Toolkit settings</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="../images/henry-schein-logo.svg" alt="Henry Schein" width="160" height="17">
+    <h1>Lytho Toolkit</h1>
+  </header>
+
+  <main>
+    <form id="form" novalidate>
+      <h2 id="you" class="page-title">You</h2>
+      <p class="intro">Used to fill in tracker rows and to find your jobs.</p>
+      <section class="card fields">
+        <label for="name">Name</label>
+        <div><input id="name" autocomplete="off" placeholder="Jane Doe">
+          <p class="hint">As it appears in Lytho's Project Owner field.</p></div>
+        <label for="email">Email address</label>
+        <div><input id="email" type="email" autocomplete="off">
+          <p class="hint">Leave this blank if it matches the example shown.</p></div>
+      </section>
+
+      <h2 id="jobs" class="page-title">My jobs</h2>
+      <p class="intro">Projects you own always show on the timesheet. Add what else counts as yours.</p>
+      <section class="card fields">
+        <label for="myTasks">My task names</label>
+        <div><textarea id="myTasks" rows="3" spellcheck="false"></textarea>
+          <p class="hint">One per line. A project with one of these tasks shows, no matter who the task is assigned to.</p></div>
+        <label for="sharedTasks">Shared task names</label>
+        <div><textarea id="sharedTasks" rows="2" spellcheck="false"></textarea>
+          <p class="hint">One per line. These count only when the task is assigned to you, and need your Lytho user number.</p></div>
+        <label for="userNumber">Lytho user number</label>
+        <div><input id="userNumber" inputmode="numeric" autocomplete="off" class="short">
+          <p class="hint">Optional. The number Lytho uses for you.</p></div>
+        <label for="pinnedJobs">Always show</label>
+        <div><textarea id="pinnedJobs" rows="8" spellcheck="false" placeholder="AB1234 Meetings"></textarea>
+          <p class="hint">One job code per line. You can add a note after the code.</p></div>
+      </section>
+
+      <h2 id="projects" class="page-title">Complete &amp; archive</h2>
+      <section class="card fields">
+        <label class="wide" for="confirmArchive"><span><b>Ask before starting</b>
+          <span class="hint">Shows the steps first, so a stray click can't archive a project.</span></span>
+          <input id="confirmArchive" type="checkbox" role="switch" class="switch"></label>
+      </section>
+
+      <h2 id="team" class="page-title">Campaign team</h2>
+      <p class="intro">Who the extra tracker rows are assigned to. The campaign row is always yours.</p>
+      <section class="card fields">
+        <label for="emailRowsName">Emails</label>
+        <div class="pair"><input id="emailRowsName" placeholder="Name" autocomplete="off">
+          <input id="emailRowsEmail" type="email" aria-label="Email address for the emails row" autocomplete="off"></div>
+        <label for="adRowsName">DY, social and display</label>
+        <div class="pair"><input id="adRowsName" placeholder="Name" autocomplete="off">
+          <input id="adRowsEmail" type="email" aria-label="Email address for the DY, social and display row" autocomplete="off"></div>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <span id="message" class="message" role="status"></span>
+      </div>
+    </form>
+
+    <h2 id="smartsheet" class="page-title">Smartsheet API token</h2>
+    <p class="intro">The campaign importer needs this to change sheets for you.</p>
+    <form id="token-form" class="card token" novalidate>
+      <label for="token">API token <span id="token-state" class="count"></span></label>
+      <div class="pair">
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a token">
+        <button type="submit" class="btn btn-primary">Save and test</button>
+        <button type="button" id="token-remove" class="btn">Remove</button>
+      </div>
+      <p class="hint">In Smartsheet, open Account &gt; Personal Settings &gt; API Access and generate a token. Treat it like a
+        password: it can do anything you can do in Smartsheet. It stays on this computer and isn't included in exported settings.</p>
+      <p id="token-message" class="message" role="status"></p>
+    </form>
+
+    <h2 id="backup" class="page-title">Back up or move your settings</h2>
+    <p class="intro">Saves everything on this page, and which features are on, except the API token.</p>
+    <section class="card token">
+      <div class="pair">
+        <button type="button" id="export" class="btn">Export settings</button>
+        <button type="button" id="import" class="btn">Import settings</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <span id="backup-message" class="message" role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="../shared/features.js"></script>
+  <script src="../shared/log.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/tracker.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
